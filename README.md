@@ -1,6 +1,6 @@
 # Skills para o Codex: instalação verificada (2026-12-06)
 
-Total: 51 skills de usuário + 6 de sistema do Codex = 57. Todas carregadas pelo Codex 0.174.0, com zero erros e zero duplicatas.
+Total: 55 skills de usuário + 6 de sistema do Codex = 61. Todas carregadas pelo Codex 0.174.0, com zero erros e zero duplicatas.
 
 ## Arquivos
 - `instalar-skills-codex.sh`: instala as skills em `~/.agents/skills`, o escopo de usuário que o Codex lê (`codex-rs/ext/skills/src/host_roots.rs`). Cada fonte está fixada no commit auditado. O script pula skills já instaladas e não altera nenhum projeto.
@@ -21,6 +21,7 @@ A pasta `~/.agents/skills` da sua máquina **não** é sincronizada com o Codex 
 2. **Escopo de repositório**: copie as pastas desejadas para `.agents/skills/` dentro do repositório. O Codex as carrega como escopo `repo`. Essa opção altera o projeto, então só faça se quiser.
 
 ## Observações
+- **Dependências entre skills**: `grill-me` só chama a `grilling`, e `improve-codebase-architecture` chama `codebase-design`, `domain-modeling` e `grilling`. Por isso as quatro estão instaladas. Na primeira vez em cada projeto, `to-spec` e `to-tickets` pedem para rodar `$setup-matt-pocock-skills`.
 - **TDD**: atendido pela skill `test-driven-development` do Superpowers. A alternativa `mattpocock/skills` (skill `tdd`) não foi instalada, para não haver duas skills de TDD concorrendo.
 - **skill-creator** (openai/codex): já vem embutido no Codex como skill de sistema, idêntica à do repositório. Instalar outra cópia criaria uma duplicata.
 - **agent-browser**: a skill só indica a CLI. É preciso instalar `npm i -g agent-browser && agent-browser install`.
@@ -33,7 +34,7 @@ Com 57 skills, a lista ocupa cerca de 5.800 tokens. O padrão do Codex é 2% da 
 
 | Item do post | Instalado | Repositório |
 |---|---|---|
-| Matt Pocock Skills | to-spec, to-tickets (além de grill-me e improve-codebase-architecture) | mattpocock/skills |
+| Matt Pocock Skills | to-spec, to-tickets (além de grill-me e improve-codebase-architecture) + dependências: grilling, codebase-design, domain-modeling, setup-matt-pocock-skills | mattpocock/skills |
 | Superpowers | já estava (15 skills) | obra/superpowers |
 | Ponytail | ponytail (sem o hook de ativação automática; use `$ponytail`) | DietrichGebert/ponytail |
 | UI UX Pro Max | ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill |

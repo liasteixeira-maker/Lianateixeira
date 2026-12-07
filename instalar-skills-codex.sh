@@ -25,6 +25,11 @@ add "$G/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/s
 # 5 e 9. Matt Pocock
 add "$G/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762/skills/productivity/grill-me" grill-me
 add "$G/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762/skills/engineering/improve-codebase-architecture" improve-codebase-architecture
+# Dependências: grill-me e improve-codebase-architecture chamam estas skills por nome
+add "$G/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762/skills/productivity/grilling" grilling
+add "$G/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762/skills/engineering/codebase-design" codebase-design
+add "$G/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762/skills/engineering/domain-modeling" domain-modeling
+add "$G/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762/skills/engineering/setup-matt-pocock-skills" setup-matt-pocock-skills
 # 6. Find Skills
 add "$G/vercel-labs/skills/tree/71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862/skills/find-skills" find-skills
 # 7. Agent Browser (repositorio oficial: vercel-labs/agent-browser)
