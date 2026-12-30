@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hora da mímica</title>
+<meta name="claude:search" content="Jogo de mímica para crianças pequenas, em português. Cada carta mostra um desenho animado grande, como um sapo pulando ou um leão rugindo, e a criança imita o movimento para ganhar uma estrela. Tem um modo em que todos imitam e outro em que um imita e os outros adivinham. Visual de teatrinho colorido com toldo vermelho; charades para crianças.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1d2e;--red:#e2383f;--bg:#5cc8e8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:600 18px/1.3 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden;transition:background .4s;touch-action:manipulation}
+header{position:relative;z-index:2;background:var(--red);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 4px}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;background:radial-gradient(circle at 26px 0,var(--red) 25px,transparent 26px) 0 0/104px 26px repeat-x,radial-gradient(circle at 26px 0,#fff3d6 25px,transparent 26px) 52px 0/104px 26px repeat-x}
+header button{flex:none;width:48px;height:48px;min-height:0;padding:10px;border-radius:50%;background:#fff3d6;box-shadow:none}
+header svg{display:block;width:28px;height:28px}
+#stars{display:flex;gap:4px}#stars svg{width:clamp(26px,8vw,36px);height:auto}
+main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 16px 0;text-align:center}
+main::before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,72vh);aspect-ratio:1;border-radius:50%;background:#fff;opacity:.28;transform:translate(-50%,-50%)}
+main>*{position:relative}
+h1{margin:0;font-size:clamp(34px,8.5vmin,60px);line-height:1.05;font-weight:800;text-wrap:balance}
+#tip{margin:4px 0 8px;font-size:clamp(18px,4vmin,26px);max-width:32ch;text-wrap:balance}
+#art{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#art>svg{width:100%;height:100%;max-width:560px;overflow:visible}
+#cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:100%;width:min(100%,620px);grid-auto-rows:minmax(0,1fr)}
+#cast svg{width:100%;height:100%;overflow:visible}
+footer{position:relative;background:#c9773b;border-top:10px solid #e59a57;padding:14px 16px max(18px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+button{font:800 22px/1.1 "Baloo 2","Trebuchet MS",sans-serif;color:var(--ink);border:0;border-radius:24px;padding:14px 26px;min-height:68px;background:#fff3d6;box-shadow:0 6px 0 #7d4320;cursor:pointer}
+#a{background:#ffd23c;font-size:26px;flex:0 1 300px}#b{flex:0 1 260px;font-size:19px}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #7d4320}
+button:focus-visible{outline:4px solid #1c4fd6;outline-offset:3px}
+[hidden]{display:none!important}
+#track{position:absolute;left:16px;right:58px;top:-42px;height:36px;pointer-events:none}
+#bug{position:absolute;left:0;width:42px;animation:walk 12s linear forwards}
+#track.go #bug{animation-play-state:running}
+@keyframes walk{to{left:100%}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#fx i{position:absolute;top:-30px;width:14px;height:20px;border-radius:4px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(700deg)}}
+/* o movimento do desenho sugere o gesto */
+svg g{transform-box:fill-box}
+.jump{animation:jump 1.3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes jump{0%,100%{transform:scale(1.06,.9)}45%{transform:translateY(-55px) scale(.96,1.06)}}
+.wl{transform-origin:100% 30%;animation:wl .5s ease-in-out infinite alternate}@keyframes wl{from{transform:rotate(28deg)}to{transform:rotate(-24deg)}}
+.wr{transform-origin:0 30%;animation:wr .5s ease-in-out infinite alternate}@keyframes wr{from{transform:rotate(-28deg)}to{transform:rotate(24deg)}}
+.trunk{transform-origin:50% 0;animation:sw 1.2s ease-in-out infinite alternate}
+.wob{transform-origin:50% 100%;animation:sw2 .6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes sw2{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}
+.roar{transform-origin:50% 0;animation:roar .9s ease-in-out infinite alternate}@keyframes roar{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
+.swim{animation:swim 1.6s ease-in-out infinite alternate}@keyframes swim{from{transform:translate(18px,8px)}to{transform:translate(-18px,-8px)}}
+.tail{transform-origin:0 50%;animation:tail .4s ease-in-out infinite alternate}@keyframes tail{from{transform:scaleX(1)}to{transform:scaleX(.65)}}
+.breath{transform-origin:50% 100%;animation:br 1.8s ease-in-out infinite alternate}@keyframes br{to{transform:scaleY(1.07)}}
+.brush{animation:brush .35s ease-in-out infinite alternate}@keyframes brush{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.arm{transform-origin:0 100%;animation:arm .35s ease-in-out infinite alternate}@keyframes arm{to{transform:rotate(-12deg)}}
+.lick{transform-origin:50% 0;animation:roar .7s ease-in-out infinite alternate}
+@media(orientation:landscape) and (max-height:560px){button{min-height:52px;padding:8px 22px}#cast{grid-template-columns:repeat(6,minmax(0,1fr))}#tip{margin:0}}
+@media(prefers-reduced-motion:reduce){svg g,#fx i{animation:none!important}#bug{animation-timing-function:steps(6)}}
+</style></head><body>
+<header>
+ <button id="home" aria-label="Voltar ao início"><svg viewBox="0 0 28 28"><path d="M3 14 14 4l11 10h-3v10h-6v-7h-4v7H6V14z" fill="#3a1d2e"/></svg></button>
+ <div id="stars" role="img"></div>
+ <button id="snd" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 28 28" fill="none" stroke="#3a1d2e" stroke-width="3" stroke-linecap="round"><path d="M4 11v6h4l6 5V6L8 11z" fill="#3a1d2e" stroke-linejoin="round"/><path id="on" d="M18 10q3 4 0 8M22 7q5 7 0 14"/><path id="off" d="m19 11 6 6m0-6-6 6"/></svg></button>
+</header>
+<main><h1 id="t" aria-live="polite">Hora da mímica</h1><p id="tip"></p><div id="art"></div></main>
+<footer><div id="track" hidden><svg id="bug" viewBox="0 0 42 34"><path d="M8 28v5m10-5v5m10-5v5" stroke="#3a1d2e" stroke-width="3"/><circle cx="33" cy="20" r="8" fill="#3a1d2e"/><path d="M3 28a16 16 0 0 1 32 0z" fill="#e2383f"/><circle cx="13" cy="21" r="3"/><circle cx="23" cy="23" r="3"/><circle cx="35" cy="18" r="2" fill="#fff"/></svg></div>
+<button id="a">Todos imitam</button><button id="b">Um imita, os outros adivinham</button></footer>
+<div id="fx"></div>
+<script>{
+const $=i=>document.getElementById(i),K='#3a1d2e';
+const eye=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`;
+const cheek=(x,y,c='#ff8a8a')=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="${c}" opacity=".7"/>`;
+const smile=(x,y,w=16)=>`<path d="M${x-w} ${y}q${w} ${w} ${w*2} 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`;
+const shadow=(w=80)=>`<ellipse cx="150" cy="278" rx="${w}" ry="11" fill="${K}" opacity=".18"/>`;
+// n: nome, d: o que fazer, c: cor de fundo, s: desenho (300x300)
+const C=[
+{n:'Sapo',d:'Agache e pule bem alto!',c:'#ffd166',s:shadow()+`<g class="jump">
+ <path d="M84 262q-46 4-44-26 2-42 50-46z" fill="#3f9c3a"/><path d="M216 262q46 4 44-26-2-42-50-46z" fill="#3f9c3a"/>
+ <ellipse cx="150" cy="205" rx="80" ry="66" fill="#5fc24a"/><ellipse cx="150" cy="222" rx="50" ry="44" fill="#d8f2a0"/>
+ <path d="M104 220v44m92-44v44" stroke="#4cae3d" stroke-width="22" stroke-linecap="round"/><path d="M84 270h38m56 0h38" stroke="#4cae3d" stroke-width="14" stroke-linecap="round"/>
+ <circle cx="104" cy="92" r="30" fill="#5fc24a"/><circle cx="196" cy="92" r="30" fill="#5fc24a"/><ellipse cx="150" cy="136" rx="88" ry="56" fill="#6fd055"/>
+ <circle cx="104" cy="90" r="20" fill="#fff"/><circle cx="196" cy="90" r="20" fill="#fff"/>${eye(106,92,11)+eye(194,92,11)}
+ <path d="M96 144q54 44 108 0" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>${cheek(84,140)+cheek(216,140)}</g>`},
+{n:'Passarinho',d:'Bata as asas para voar!',c:'#7ed3f2',s:`<g class="swim"><g class="wl"><path d="M92 130Q20 90 4 150q24 0 28 16 18-2 26 12 20-2 40 2z" fill="#1f6fc9"/></g><g class="wr"><path d="M208 130q72-40 88 20-24 0-28 16-18-2-26 12-20-2-40 2z" fill="#1f6fc9"/></g>
+ <path d="M124 224l-10 40m62-40 10 40" stroke="#f08a24" stroke-width="8" stroke-linecap="round"/>
+ <path d="M150 50c54 0 76 48 76 96s-30 86-76 86-76-38-76-86 22-96 76-96z" fill="#2f8fe8"/><path d="M150 132c34 0 48 22 48 46s-20 46-48 46-48-22-48-46 14-46 48-46z" fill="#fff1cf"/>
+ <path d="M150 54q-16-32-34-24 12 6 14 26m20-2q2-34 24-34-10 10-10 34" fill="#1f6fc9"/>
+ <circle cx="120" cy="106" r="19" fill="#fff"/><circle cx="180" cy="106" r="19" fill="#fff"/>${eye(123,108,10)+eye(177,108,10)}<path d="M130 122h40l-20 28z" fill="#ffb02e"/><path d="M150 122h20l-20 28z" fill="#f08a24"/></g>`},
+{n:'Elefante',d:'Faça a tromba com o braço!',c:'#ffb3a1',s:shadow(96)+`<rect x="82" y="196" width="46" height="80" rx="18" fill="#7288ad"/><rect x="172" y="196" width="46" height="80" rx="18" fill="#7288ad"/><ellipse cx="150" cy="196" rx="80" ry="58" fill="#8199bf"/>
+ <ellipse cx="60" cy="116" rx="54" ry="62" fill="#8199bf"/><ellipse cx="240" cy="116" rx="54" ry="62" fill="#8199bf"/><ellipse cx="64" cy="120" rx="34" ry="42" fill="#f7a8b8"/><ellipse cx="236" cy="120" rx="34" ry="42" fill="#f7a8b8"/>
+ <circle cx="150" cy="112" r="74" fill="#94abd0"/>${eye(118,102,10)+eye(182,102,10)+cheek(104,132)+cheek(196,132)}<path d="M112 156q-4 26 10 32 4-16 6-30zm76 0q4 26-10 32-4-16-6-30z" fill="#fff"/>
+ <g class="trunk"><path d="M150 134q2 50-4 74-6 26 24 24" fill="none" stroke="#7288ad" stroke-width="34" stroke-linecap="round"/><path d="M134 154h32m-32 20h32m-34 20h30" stroke="#5c7196" stroke-width="4" stroke-linecap="round"/></g>`},
+{n:'Leão',d:'Mostre as garras e ruja: ROAR!',c:'#8fd66b',s:shadow()+`<path d="M210 250q60 0 52-56" fill="none" stroke="#e09a2d" stroke-width="13" stroke-linecap="round"/><circle cx="262" cy="188" r="16" fill="#a8481c"/><ellipse cx="150" cy="226" rx="66" ry="50" fill="#e9a636"/>
+ ${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return`<circle cx="${150+76*Math.cos(a)}" cy="${122+76*Math.sin(a)}" r="29" fill="${i%2?'#c25a22':'#a8481c'}"/>`}).join('')}
+ <circle cx="96" cy="70" r="19" fill="#f5b942"/><circle cx="204" cy="70" r="19" fill="#f5b942"/><circle cx="150" cy="122" r="72" fill="#ffc64d"/>${eye(120,104,10)+eye(180,104,10)}
+ <path d="M104 84l26 6m66-6-26 6" stroke="#a8481c" stroke-width="7" stroke-linecap="round"/><g class="roar"><path d="M112 144h76q0 46-38 46t-38-46z" fill="#7a1626"/><path d="M130 176q20-14 40 0-8 13-20 13t-20-13z" fill="#ff7b86"/><path d="M120 144h12l-6 14zm48 0h12l-6 14z" fill="#fff"/></g>
+ <path d="M134 120h32l-16 18z" fill="${K}"/><g class="jump"><path d="M74 206l-14 26m166-26 14 26" stroke="#ffc64d" stroke-width="30" stroke-linecap="round"/></g>`},
+{n:'Pinguim',d:'Ande balançando, com os pés juntinhos!',c:'#a9b8ff',s:shadow()+`<g class="wob"><path d="M70 140q-40 44-26 82 22-10 36-40z" fill="#1d2a4d"/><path d="M230 140q40 44 26 82-22-10-36-40z" fill="#1d2a4d"/>
+ <ellipse cx="116" cy="268" rx="32" ry="13" fill="#f08a24"/><ellipse cx="184" cy="268" rx="32" ry="13" fill="#f08a24"/><path d="M150 26c62 0 86 62 86 130s-34 110-86 110-86-42-86-110 24-130 86-130z" fill="#2c3e6e"/>
+ <path d="M150 90c20-26 58-12 58 24 0 16-6 22-2 46 6 52-18 92-56 92s-62-40-56-92c4-24-2-30-2-46 0-36 38-50 58-24z" fill="#fff"/>${eye(122,112,10)+eye(178,112,10)+cheek(108,138)+cheek(192,138)}<path d="M128 126q22-14 44 0-10 20-22 20t-22-20z" fill="#ffb02e"/>
+ <path d="M84 168q66 30 132 0v22q-66 30-132 0z" fill="#e2383f"/><path d="M178 188h28l6 48h-30z" fill="#c32a35"/></g>`},
+{n:'Peixe',d:'Nade com os braços: glub, glub!',c:'#3fb8d6',s:`<g fill="none" stroke="#fff" stroke-width="5" opacity=".85"><circle cx="40" cy="80" r="14"/><circle cx="62" cy="42" r="9"/><circle cx="28" cy="34" r="6"/></g><g class="swim">
+ <g class="tail"><path d="M208 160q46-64 80-58-20 58 0 116-34 6-80-58z" fill="#f0641e"/></g><path d="M100 86q50-54 92-20l-10 40zm20 142q26 40 62 26l-12-40z" fill="#f0641e"/><ellipse cx="136" cy="160" rx="106" ry="80" fill="#ff8a30"/>
+ <path d="M128 81q34 78 0 158 24 2 46-9 28-70 0-140-22-11-46-9z" fill="#fff"/><path d="M196 94q26 66 0 132 14-9 26-28 10-38 0-76-12-19-26-28z" fill="#fff" opacity=".9"/>
+ <circle cx="84" cy="138" r="24" fill="#fff"/>${eye(80,140,13)+cheek(82,180,'#ff5a4a')}<path d="M34 176q16 16 32 4" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g class="wr"><path d="M136 160q44-14 48 16-20 22-48 6z" fill="#f0641e"/></g></g>`},
+{n:'Cobra',d:'Deite e rasteje no chão: ssss!',c:'#f7a072',s:shadow(110)+`<g class="swim"><path d="M270 224C240 186 224 206 206 230S160 258 118 246 70 200 92 168 106 124 104 100" fill="none" stroke="#8a3fb0" stroke-width="46" stroke-linecap="round"/><path d="M270 224C240 186 224 206 206 230S160 258 118 246 70 200 92 168 106 124 104 100" fill="none" stroke="#f6d743" stroke-width="16" stroke-dasharray="4 34" stroke-linecap="round"/>
+ <ellipse cx="104" cy="88" rx="58" ry="46" fill="#a455cc"/><circle cx="82" cy="70" r="17" fill="#fff"/><circle cx="128" cy="70" r="17" fill="#fff"/>${eye(84,73,9)+eye(126,73,9)+smile(104,102)+`<g class="lick"><path d="M104 112v30m0 0-10 14m10-14 10 14" fill="none" stroke="#e2383f" stroke-width="6" stroke-linecap="round"/></g>`+cheek(66,98)+cheek(143,98)}</g>`},
+{n:'Macaco',d:'Coce a cabeça e a barriga: uh, uh, ah!',c:'#ffe08a',s:shadow()+`<path d="M206 240q66 10 62-40-4-26-26-14" fill="none" stroke="#7a4526" stroke-width="13" stroke-linecap="round"/><ellipse cx="116" cy="266" rx="34" ry="14" fill="#e8b07c"/><ellipse cx="184" cy="266" rx="34" ry="14" fill="#e8b07c"/><ellipse cx="150" cy="216" rx="62" ry="54" fill="#8c5230"/><ellipse cx="150" cy="222" rx="38" ry="38" fill="#f0c090"/>
+ <path d="M96 196q-34 44 34 34" fill="none" stroke="#7a4526" stroke-width="22" stroke-linecap="round"/><g class="brush"><circle cx="138" cy="226" r="15" fill="#e8b07c"/></g>
+ <circle cx="70" cy="112" r="26" fill="#8c5230"/><circle cx="230" cy="112" r="26" fill="#8c5230"/><circle cx="70" cy="112" r="14" fill="#f0c090"/><circle cx="230" cy="112" r="14" fill="#f0c090"/><circle cx="150" cy="104" r="76" fill="#8c5230"/>
+ <path d="M150 74c14-20 56-14 54 20-2 16-8 16-6 32 2 32-24 48-48 48s-50-16-48-48c2-16-4-16-6-32-2-34 40-40 54-20z" fill="#f0c090"/>${eye(124,98,10)+eye(176,98,10)}<path d="M143 118h1m12 0h1" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M118 134h64q-4 28-32 28t-32-28z" fill="#7a1626"/><path d="M124 134h52v9h-52z" fill="#fff"/>
+ <g class="arm"><path d="M202 200q82-40 44-124-12-26-40-34" fill="none" stroke="#7a4526" stroke-width="22" stroke-linecap="round"/><circle cx="204" cy="42" r="16" fill="#e8b07c"/></g>`},
+{n:'Avião',d:'Abra os braços e voe pela sala!',c:'#6fb7ff',s:`<g fill="#fff" opacity=".9"><path d="M10 74a20 20 0 0 1 34-14 24 24 0 0 1 44 14zM208 268a18 18 0 0 1 30-12 22 22 0 0 1 42 12z"/></g><g class="wob"><path d="M126 130 6 168q-10 22 8 26l116-10zm48 0 120 38q10 22-8 26l-116-10z" fill="#e2383f"/><path d="M6 168q-10 22 8 26l24-2-2-34zm288 0q10 22-8 26l-24-2 2-34z" fill="#ffd23c"/><path d="M150 26l12 60h-24z" fill="#e2383f"/>
+ <circle cx="150" cy="150" r="66" fill="#fff6e3"/><path d="M150 216a66 66 0 0 0 66-66q-20 44-66 44t-66-44a66 66 0 0 0 66 66z" fill="#ecd5b0"/><path d="M96 126q54-48 108 0l-8 20q-46-22-92 0z" fill="#2c6fb8"/>${eye(126,162,9)+eye(174,162,9)+smile(150,178)+cheek(108,178)+cheek(192,178)}
+ <circle cx="66" cy="196" r="16" fill="#3a1d2e"/><circle cx="234" cy="196" r="16" fill="#3a1d2e"/></g>`},
+{n:'Escovar os dentes',d:'Escove para lá e para cá: chic, chic!',c:'#8fe3cf',s:`<path d="M60 300q0-60 90-60t90 60z" fill="#f0a92e"/><circle cx="54" cy="140" r="20" fill="#c98256"/><circle cx="246" cy="140" r="20" fill="#c98256"/><circle cx="150" cy="140" r="100" fill="#dd9868"/><path d="M50 136Q44 28 150 28t100 108q-20-50-60-62-60 34-120 22-16 14-20 40z" fill="#4a2618"/>
+ ${eye(112,130,11)+eye(188,130,11)+cheek(82,164)+cheek(218,164)}<path d="M100 170h100q-4 48-50 48t-50-48z" fill="#7a1626"/><path d="M106 170h88v18h-88z" fill="#fff"/><path d="M128 170v18m22-18v18m22-18v18" stroke="#d5dfe6" stroke-width="3"/>
+ <g class="brush"><path d="M134 190h140" stroke="#2f8fe8" stroke-width="15" stroke-linecap="round"/><path d="M128 172h46v14h-46z" fill="#fff" stroke="#9fc7e8" stroke-width="3"/><g fill="#fff"><circle cx="126" cy="172" r="11"/><circle cx="144" cy="164" r="13"/><circle cx="164" cy="168" r="11"/><circle cx="178" cy="176" r="8"/></g><circle cx="244" cy="198" r="23" fill="#dd9868"/><path d="M232 190h24m-24 13h22" stroke="#c98256" stroke-width="4" stroke-linecap="round"/></g>`},
+{n:'Ursinho dormindo',d:'Deite a cabeça nas mãos e ronque: rrrr!',c:'#9a8be0',s:`<path d="M262 20a34 34 0 1 0 26 52 38 38 0 0 1-26-52z" fill="#ffe27a"/><path d="M20 180h260v80H20z" fill="#f4e3ff"/><rect x="34" y="150" width="232" height="70" rx="34" fill="#fff"/>
+ <circle cx="88" cy="82" r="28" fill="#a5673c"/><circle cx="212" cy="82" r="28" fill="#a5673c"/><circle cx="88" cy="82" r="15" fill="#e9b98e"/><circle cx="212" cy="82" r="15" fill="#e9b98e"/><circle cx="150" cy="136" r="78" fill="#b97a49"/>
+ <path d="M100 128q14 14 28 0m44 0q14 14 28 0" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/><ellipse cx="150" cy="164" rx="32" ry="25" fill="#f0cfa6"/><ellipse cx="150" cy="152" rx="12" ry="8" fill="${K}"/><ellipse cx="150" cy="174" rx="6" ry="7" fill="#7a1626"/>${cheek(96,156)+cheek(204,156)}
+ <g class="breath"><path d="M14 210q136-30 272 0v66q0 14-14 14H28q-14 0-14-14z" fill="#e2578a"/><path d="M14 210q136-30 272 0v24q-136-30-272 0z" fill="#fff"/><g fill="#ffd23c"><circle cx="70" cy="258" r="10"/><circle cx="150" cy="250" r="10"/><circle cx="230" cy="258" r="10"/></g></g>
+ <g class="swim" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M224 40h20l-20 22h20M196 10h14l-14 16h14"/></g>`},
+{n:'Tomar sorvete',d:'Segure a casquinha e lamba: nham!',c:'#ffa9c6',s:`<path d="M20 300q0-58 80-58t80 58z" fill="#2fa7a0"/><path d="M22 130q-30 90 6 118 30 14 62 0h40q50 8 50-40V110z" fill="#5a2a1c"/><circle cx="106" cy="144" r="80" fill="#f3c19a"/><path d="M24 150q0-94 84-94t80 80q-40 0-60-34-30 40-104 48z" fill="#6b3423"/>
+ ${eye(100,146,10)+eye(154,146,10)+cheek(76,176)+cheek(172,172)}<path d="M112 176h54q-4 32-28 32t-26-32z" fill="#7a1626"/><g class="lick"><path d="M124 188h36v26q-4 14-18 14t-18-14z" fill="#ff7b86"/></g>
+ <g class="arm"><path d="M190 190h76l-34 96z" fill="#e0a04e"/><path d="M200 190l40 72m-20-72 28 48m10-48-38 72m18-72-28 44" stroke="#b9772c" stroke-width="4"/><circle cx="206" cy="166" r="32" fill="#ff6fa3"/><circle cx="252" cy="166" r="32" fill="#fff3d6"/><circle cx="230" cy="124" r="34" fill="#7a4526"/><path d="M212 112q6-12 18-12" fill="none" stroke="#b07a52" stroke-width="7" stroke-linecap="round"/><circle cx="232" cy="86" r="13" fill="#e2383f"/><ellipse cx="216" cy="230" rx="22" ry="17" fill="#f3c19a"/></g>`}
+];
+const back=`<svg viewBox="0 0 300 300" role="img" aria-label="Carta escondida"><g class="wob"><rect x="64" y="22" width="172" height="250" rx="24" fill="${K}" opacity=".2" transform="translate(8 8)"/><rect x="64" y="22" width="172" height="250" rx="24" fill="#fff3d6"/><rect x="78" y="36" width="144" height="222" rx="16" fill="#e2383f"/><path d="M122 122q0-32 30-32t30 28-30 32v20" fill="none" stroke="#fff3d6" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="152" cy="204" r="12" fill="#fff3d6"/></g></svg>`;
+const pic=i=>`<svg viewBox="0 0 300 300" role="img" aria-label="${C[i].n}">${C[i].s}</svg>`;
+const N=6,shuffle=()=>{const d=C.map((_,i)=>i);for(let i=d.length;i>1;){const j=Math.random()*i--|0;[d[i],d[j]]=[d[j],d[i]]}return d};
+let S={v:'home',m:'all',i:0,deck:shuffle(),snd:true},last=0,ctx,timer;
+
+const notes=(f,g=.13)=>{if(!S.snd)return;try{ctx??=new AudioContext();ctx.resume();f.forEach((h,k)=>{const o=ctx.createOscillator(),a=ctx.createGain(),t=ctx.currentTime+k*g;o.type='triangle';o.frequency.value=h;a.gain.setValueAtTime(.001,t);a.gain.linearRampToValueAtTime(.2,t+.02);a.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+.4)})}catch{}};
+const say=x=>{try{speechSynthesis.cancel();if(!S.snd||!x)return;const u=new SpeechSynthesisUtterance(x);u.lang='pt-BR';u.rate=.9;speechSynthesis.speak(u)}catch{}};
+const confetti=n=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;$('fx').innerHTML=[...Array(n)].map(()=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.7}s;background:${['#ffd23c','#e2383f','#2f8fe8','#5fc24a','#fff'][Math.random()*5|0]}"></i>`).join('')};
+
+function draw(voice){
+ const {v,i,deck}=S,c=C[deck[i]]||C[0],end=v==='end';
+ // [título, dica, botão principal, botão secundário]
+ const T={
+  home:['Hora da mímica','Olhe o desenho e imite com o corpo!','Todos imitam','Um imita, os outros adivinham'],
+  play:[c.n,c.d,'Fiz!','Trocar desenho'],
+  ready:['Quem vai imitar?','Só essa criança pode olhar. Os outros fecham os olhos!','Espiar'],
+  peek:[c.n,c.d,'Já vi, esconder!','Trocar desenho'],
+  mime:['O que será?','Imite sem falar o nome. Os outros adivinham!','Adivinharam!','Espiar de novo'],
+  show:[c.n+'!','Agora todo mundo imita junto!',i+1<N?'Próxima':'Terminar'],
+  end:['Viva! Muito bem!','Vocês imitaram tudo isto!','Jogar de novo','Voltar ao início']}[v];
+ $('t').textContent=T[0];$('tip').textContent=T[1];$('a').textContent=T[2];$('b').textContent=T[3]||'';$('b').hidden=!T[3];
+ document.body.style.setProperty('--bg',v==='home'?'#5cc8e8':end?'#ffb84d':v==='ready'||v==='mime'?'#a9b8ff':c.c);
+ $('art').innerHTML=v==='home'?`<div id="cast">${[3,0,1,7,4,2].map(pic).join('')}</div>`:end?`<div id="cast">${deck.slice(0,N).map(pic).join('')}</div>`:v==='ready'||v==='mime'?back:pic(deck[i]);
+ const won=end?N:v==='home'?0:i+(v==='show');
+ $('stars').hidden=v==='home';$('stars').setAttribute('aria-label',`${won} de ${N} estrelas`);
+ $('stars').innerHTML=[...Array(N)].map((_,k)=>`<svg viewBox="0 0 36 36"><path d="m18 3 4.6 9.8 10.6 1.4-7.8 7.4 2 10.6L18 27l-9.4 5.2 2-10.6-7.8-7.4 10.6-1.4z" fill="${k<won?'#ffd23c':'#a8232c'}" stroke="${k<won?'#fff3d6':'#a8232c'}" stroke-width="2" stroke-linejoin="round"/></svg>`).join('');
+ $('home').style.visibility=v==='home'?'hidden':'';
+ $('on').style.display=S.snd?'':'none';$('off').style.display=S.snd?'none':'';$('snd').setAttribute('aria-pressed',S.snd);
+ clearTimeout(timer);const run=v==='play'||v==='mime';$('track').hidden=!run;
+ if(run){const b=$('bug');b.style.animation='none';b.getBoundingClientRect();b.style.animation='';timer=setTimeout(()=>notes([660,880]),12000)}
+ if(voice)say({play:`${c.n}. ${c.d}`,show:`${c.n}!`,end:T[0],ready:T[0]}[v]);
+ try{window.claude?.hot?.snapshot(()=>S)}catch{}
+}
+const go=v=>{S.v=v;draw(true)};
+const begin=m=>{S.m=m;S.i=0;S.deck=shuffle();notes([523,659,784]);go(m==='all'?'play':'ready')};
+const next=()=>{if(++S.i>=N){confetti(90);notes([523,659,784,1047,784,1047]);go('end')}else go(S.m==='all'?'play':'ready')};
+const win=()=>{confetti(24);notes([659,784,1047],.09)};
+const tap=f=>()=>{const n=Date.now();if(n-last<500)return;last=n;f()}; // evita toque duplo
+$('a').onclick=tap(()=>({home:()=>begin('all'),play:()=>{if(S.i+1<N)win();next()},ready:()=>go('peek'),peek:()=>go('mime'),mime:()=>{win();go('show')},show:next,end:()=>begin(S.m)})[S.v]());
+$('b').onclick=tap(()=>({home:()=>begin('guess'),play:swap,peek:swap,mime:()=>go('peek'),end:()=>go('home')})[S.v]?.());
+function swap(){S.deck.push(S.deck.splice(S.i,1)[0]);notes([440,523]);go(S.v)}
+$('home').onclick=()=>go('home');
+$('snd').onclick=()=>{S.snd=!S.snd;if(!S.snd)say('');$('on').style.display=S.snd?'':'none';$('off').style.display=S.snd?'none':'';$('snd').setAttribute('aria-pressed',S.snd);notes([660])};
+const start=d=>{if(d?.v&&d.deck?.length===C.length)S=d;draw()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}</script></body></html>
